@@ -115,7 +115,8 @@ export class Visual implements IVisual {
         return out;
     }
 
-    // 渐变：按排好的顺序从主题第一个颜色（深）走到它的浅色；按类别：主题颜色轮换；自己选：用户改过的颜色，没改的按类别
+    // 渐变：按数值从主题第一个颜色（最大，深）走到它的浅色（最小），和排序无关，按原顺序排时深浅也对得上大小；
+    // 按类别：主题颜色轮换；自己选：用户改过的颜色，没改的按类别
     private assignColors(petals: Petal[]) {
         const pal = this.host.colorPalette as ISandboxExtendedColorPalette;
         if (pal.isHighContrast) { petals.forEach(p => p.color = pal.foreground.value); return; }
@@ -124,7 +125,8 @@ export class Visual implements IVisual {
             const base = pal.background ? pal.background.value : "#FFFFFF";
             const c0 = pal.getColor("rose-gradient").value;
             const ramp = d3.interpolateLab(c0, d3.interpolateLab(base, c0)(0.28));
-            petals.forEach((p, i) => p.color = ramp(petals.length > 1 ? i / (petals.length - 1) : 0));
+            const vs = petals.map(p => p.value), hi = Math.max(...vs), lo = Math.min(...vs);
+            petals.forEach(p => p.color = ramp(hi > lo ? (hi - p.value) / (hi - lo) : 0));
             return;
         }
         petals.forEach(p => p.color = (mode === "custom" && p.custom) || pal.getColor(p.name).value);
