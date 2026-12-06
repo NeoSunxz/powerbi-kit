@@ -195,8 +195,22 @@ export class Visual implements IVisual {
                     const x = Math.sin(a) * rr, y = -Math.cos(a) * rr;
                     d3.select(this).attr("x", x).attr("y", y).attr("font-size", font).attr("dominant-baseline", "middle")
                         .attr("text-anchor", Math.abs(x) < font ? "middle" : x > 0 ? "start" : "end")
+                        .attr("data-a", a).attr("data-rr", rr)
                         .text(label(p));
                 });
+            // 相邻的小花瓣标签会叠在一起：按顺序检查，和已放好的标签重叠就沿花瓣方向往外推，最多推 8 次
+            const placed: DOMRect[] = [];
+            const hit = (b: DOMRect) => placed.some(q => b.x < q.x + q.width && b.x + b.width > q.x && b.y < q.y + q.height && b.y + b.height > q.y);
+            g.selectAll<SVGTextElement, Petal>("text.label").each(function () {
+                const a = +this.getAttribute("data-a");
+                let rr = +this.getAttribute("data-rr");
+                for (let k = 0; k < 8 && hit(this.getBBox()); k++) {
+                    rr += font * 0.9;
+                    this.setAttribute("x", String(Math.sin(a) * rr));
+                    this.setAttribute("y", String(-Math.cos(a) * rr));
+                }
+                placed.push(this.getBBox());
+            });
         }
 
         if (s.centerCard.show.value && inner > font * 2.4) {
