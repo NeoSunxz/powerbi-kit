@@ -4,7 +4,7 @@
     "displayName": "里程碑时间轴 · NeoSun",
     "guid": "timelineChartC64480B95C62BCE586D4E9005EF7692C",
     "visualClassName": "Visual",
-    "version": "1.0.0.0",
+    "version": "1.0.1.0",
     "description": "大事记时间轴：什么时候发生了什么，一件事一张卡片。横着放时按真实日期排在一条轴上，卡片上下交错，挨得近的自动错层，绝不叠在一起；竖着放时像手机上的大事记，一件一件往下排。颜色按类别、默认跟随报表主题。支持点选交叉筛选、键盘选择和 Power BI 原生提示框。不联网、不收集数据。",
     "supportUrl": "https://github.com/NeoSunxz/powerbi-kit",
     "gitHubUrl": "https://github.com/NeoSunxz/powerbi-kit"
@@ -22,5 +22,5 @@
   "capabilities": "capabilities.json",
   "dependencies": null,
   "stringResources": [],
-  "version": "1.0.0.0"
+  "version": "1.0.1.0"
 }

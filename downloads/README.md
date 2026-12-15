@@ -10,7 +10,7 @@
 | `pareto-chart.pbiviz` | 帕累托图（1.1.1）：从高到低的柱子加累计占比折线，看哪几个撑起八成；纵轴默认两把尺（左边数值、右边百分比），也可以换成一把百分比尺，源码在 [visuals/paretoChart](../visuals/paretoChart) |
 | `bump-chart.pbiviz` | 排名变化图（1.0.1）：凹凸图，每个时间点的名次连成线，源码在 [visuals/bumpChart](../visuals/bumpChart) |
 | `image-cards.pbiviz` | 图片卡片墙（1.0.1）：一个产品一张带图片的卡片，按数值排名，源码在 [visuals/imageCards](../visuals/imageCards) |
-| `timeline-chart.pbiviz` | 里程碑时间轴（1.0.0）：什么时候发生了什么，一件事一张卡片，横着放卡片上下交错、挨得近的自动错层，竖着放像手机上的大事记，源码在 [visuals/timelineChart](../visuals/timelineChart) |
+| `timeline-chart.pbiviz` | 里程碑时间轴（1.0.1）：什么时候发生了什么，一件事一张卡片，横着放卡片上下交错、挨得近的自动错层，竖着放像手机上的大事记，源码在 [visuals/timelineChart](../visuals/timelineChart) |
 
 演示数据在 [sample-data](../sample-data)：虚构的咖啡店销售数据（2024–2025），3 张表；子弹图另用 `目标.csv`（虚构的 2025 年各门店目标），图片卡片墙另用 `产品图片.csv`（AI 生成的产品图，存成 base64 文字），里程碑时间轴另用 `大事记.csv`（虚构的 14 件大事）。
 

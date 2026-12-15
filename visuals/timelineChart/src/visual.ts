@@ -804,7 +804,7 @@ const MONTHS_EN = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep"
 const CN_NUM: Record<string, number> = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10, 十一: 11, 十二: 12 };
 
 function toFullDate(v: powerbi.PrimitiveValue): Date | null {
-    if (v instanceof Date) return isNaN(v.getTime()) ? null : new Date(v.getFullYear(), v.getMonth(), v.getDate());
+    if (v instanceof Date) return isNaN(v.getTime()) ? null : new Date(v.getUTCFullYear(), v.getUTCMonth(), v.getUTCDate());
     if (typeof v === "string") {
         const m = /^\s*(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})/.exec(v);
         if (m) {
