@@ -1,0 +1,378 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "日期",
+            "name": "date",
+            "kind": "Grouping",
+            "description": "事件发生的日期。选日期字段本身；拖进来变成「日期层次结构」也能用"
+        },
+        {
+            "displayName": "事件",
+            "name": "title",
+            "kind": "Grouping",
+            "description": "事件名称，卡片上加粗的那一行"
+        },
+        {
+            "displayName": "类别（可选）",
+            "name": "category",
+            "kind": "Grouping",
+            "description": "按它上色和出图例"
+        },
+        {
+            "displayName": "说明（可选）",
+            "name": "detail",
+            "kind": "Grouping",
+            "description": "卡片上的一行小字"
+        }
+    ],
+    "dataViewMappings": [
+        {
+            "conditions": [
+                {
+                    "date": {
+                        "max": 4
+                    },
+                    "title": {
+                        "max": 1
+                    },
+                    "category": {
+                        "max": 1
+                    },
+                    "detail": {
+                        "max": 1
+                    }
+                }
+            ],
+            "table": {
+                "rows": {
+                    "select": [
+                        {
+                            "for": {
+                                "in": "date"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "title"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "category"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "detail"
+                            }
+                        }
+                    ],
+                    "dataReductionAlgorithm": {
+                        "top": {
+                            "count": 1000
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "objects": {
+        "layout": {
+            "properties": {
+                "orientation": {
+                    "type": {
+                        "enumeration": [
+                            {
+                                "value": "auto",
+                                "displayName": "自动（宽的横着放，高的竖着放）"
+                            },
+                            {
+                                "value": "horizontal",
+                                "displayName": "横向"
+                            },
+                            {
+                                "value": "vertical",
+                                "displayName": "纵向"
+                            }
+                        ]
+                    }
+                },
+                "proportional": {
+                    "type": {
+                        "bool": true
+                    }
+                }
+            }
+        },
+        "card": {
+            "properties": {
+                "showDetail": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "dateFormat": {
+                    "type": {
+                        "enumeration": [
+                            {
+                                "value": "ymd",
+                                "displayName": "2024-05-20"
+                            },
+                            {
+                                "value": "md",
+                                "displayName": "5月20日"
+                            },
+                            {
+                                "value": "ym",
+                                "displayName": "2024年5月"
+                            }
+                        ]
+                    }
+                },
+                "maxWidth": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "fontFamily": {
+                    "type": {
+                        "formatting": {
+                            "fontFamily": true
+                        }
+                    }
+                },
+                "fontSize": {
+                    "type": {
+                        "formatting": {
+                            "fontSize": true
+                        }
+                    }
+                },
+                "useTheme": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "color": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "axis": {
+            "properties": {
+                "useTheme": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "color": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "lineWidth": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "tick": {
+                    "type": {
+                        "enumeration": [
+                            {
+                                "value": "auto",
+                                "displayName": "自动"
+                            },
+                            {
+                                "value": "year",
+                                "displayName": "年"
+                            },
+                            {
+                                "value": "quarter",
+                                "displayName": "季度"
+                            },
+                            {
+                                "value": "month",
+                                "displayName": "月"
+                            }
+                        ]
+                    }
+                },
+                "showToday": {
+                    "type": {
+                        "bool": true
+                    }
+                }
+            }
+        },
+        "dataPoint": {
+            "properties": {
+                "names": {
+                    "type": {
+                        "text": true
+                    }
+                },
+                "single": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "c0": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "c1": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "c2": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "c3": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "c4": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "c5": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "c6": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "c7": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "c8": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "c9": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "c10": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "c11": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "legend": {
+            "properties": {
+                "show": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "position": {
+                    "type": {
+                        "enumeration": [
+                            {
+                                "value": "top",
+                                "displayName": "上面"
+                            },
+                            {
+                                "value": "bottom",
+                                "displayName": "下面"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "supportsHighlight": false,
+    "supportsMultiVisualSelection": true,
+    "supportsLandingPage": true,
+    "supportsKeyboardFocus": true,
+    "tooltips": {
+        "supportedTypes": {
+            "default": true,
+            "canvas": true
+        }
+    },
+    "privileges": []
+}

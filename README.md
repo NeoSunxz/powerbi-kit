@@ -13,8 +13,8 @@ powerbi-kit/
 ├─ docs/setup.md            Set up the Power BI MCP on Windows (Claude Code / WorkBuddy / DeepSeek harness)
 ├─ skills/neo-powerbi/      Ground rules for building reports: read first, back up before edits, naming, verify numbers, report back
 ├─ themes/                  4 Power BI themes: oat-latte / forest-gold / mist-blue / navy-blue
-├─ visuals/                 Custom visual source: calendar heatmap, dumbbell, waffle, rose chart, bullet chart, image cards, Pareto chart, bump chart
-├─ downloads/               8 packaged visuals, ready to import
+├─ visuals/                 Custom visual source: calendar heatmap, dumbbell, waffle, rose chart, bullet chart, image cards, Pareto chart, bump chart, milestone timeline
+├─ downloads/               9 packaged visuals, ready to import
 └─ sample-data/             A fictional coffee-shop sales dataset (2024–2025) plus store targets and product images, for demos only
 ```
 
@@ -40,6 +40,7 @@ Download a `.pbiviz` from [downloads/](downloads/), then in Power BI Desktop: Vi
 | [pareto-chart.pbiviz](downloads/pareto-chart.pbiviz) | Pareto chart: bars from high to low plus a cumulative-share line |
 | [bump-chart.pbiviz](downloads/bump-chart.pbiviz) | Bump chart: how rankings change over time |
 | [image-cards.pbiviz](downloads/image-cards.pbiviz) | Image cards: a ranked card wall with a picture per item |
+| [timeline-chart.pbiviz](downloads/timeline-chart.pbiviz) | Milestone timeline: what happened when, cards alternate above and below the axis |
 
 Which fields go where, with the sample data: [downloads/README.md](downloads/README.md) (in Chinese).
 
