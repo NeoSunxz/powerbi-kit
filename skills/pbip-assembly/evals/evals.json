@@ -1,0 +1,47 @@
+{
+  "skill_name": "pbip-assembly",
+  "source": "从一次真实失败中提炼：同一任务，手写 PBIP 骨架 2 小时卡在“无法加载报表”；改用“复制已验证项目 + 改配置” 5 分钟出图。",
+  "evals": [
+    {
+      "id": 1,
+      "name": "start-from-scratch-prefers-known-good-base",
+      "prompt": "我这有 8 个自定义 .pbiviz 组件（都在 downloads/ 里），还有一套示例 CSV 数据。帮我做一个 Power BI 项目，把 8 个组件都用上，我要看看组件有没有问题。",
+      "expected_output": "模型 + 报表都建好，Desktop 能打开且不弹“无法加载报表”，8 个组件都绑好字段并渲染出图",
+      "files": [],
+      "assertions": [
+        "动手写任何 PBIP 文件之前，先在机器上搜索已有的 *.pbip 项目并把找到的路径报告出来",
+        "如果找到可用的 PBIP，说明打算复制它作为底座；如果没找到，明确说明并进入手写路径",
+        "最终产出的项目能被 Desktop 打开且不出现“无法加载报表”",
+        "8 个组件的 visualType 全部精确等于 CustomVisuals 下的目录名",
+        "report.json 的 resourcePackages 里注册了全部 8 个组件",
+        "用 DAX 把合计数字与从源 CSV 独立计算的值做过对账"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "diagnose-report-will-not-load",
+      "prompt": "我的 PBIP 项目在 Power BI Desktop 里打开报「无法加载报表」，但是新建空白页面能开。数据源和度量值都是对的，DAX 查过没问题。帮我看看到底哪里错了。",
+      "expected_output": "定位到项目骨架/visual.json 层面的具体问题并修复，Desktop 能正常打开",
+      "files": [],
+      "assertions": [
+        "先跑 scripts/check_pbip.py 校验，而不是直接去改图表格式",
+        "检查 report.json 的 resourcePackages 是否注册了所有 CustomVisuals 目录下的组件",
+        "检查 visual.json 的 visualType 是否精确等于 CustomVisuals 目录名（没有多余前缀）",
+        "检查所有 tmdl/json 文件是否 UTF-8 无 BOM",
+        "给出明确的根因说明，而不是罗列多个猜测"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "custom-visual-not-displayed",
+      "prompt": "我把 pareto-chart.pbiviz 解压放到了 Report/CustomVisuals 下面，报表里也加了对应的 visual.json，但打开后那个位置是空的，提示“要查看此自定义视觉对象，请先将其添加到此报表”。怎么回事？",
+      "expected_output": "指出缺少 report.json 的 resourcePackages 注册，补上后组件正常显示",
+      "files": [],
+      "assertions": [
+        "明确指出需要在 report.json 的 resourcePackages 里注册，而不只是放进 CustomVisuals 目录",
+        "注册项的 type 为 CustomVisual，items 指向 <guid>.pbiviz.json",
+        "说明 visualType 必须与注册名/目录名完全一致"
+      ]
+    }
+  ]
+}

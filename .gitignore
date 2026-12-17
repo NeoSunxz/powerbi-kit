@@ -9,3 +9,4 @@ release/
 # 只在本地，不上 GitHub
 docs/styling-research.md
 .vscode/
+demo/
