@@ -12,7 +12,7 @@ A personal toolkit for letting AI work directly in Power BI: MCP setup notes, a 
 powerbi-kit/
 ├─ docs/setup.md            Set up the Power BI MCP on Windows (Claude Code / WorkBuddy / DeepSeek harness)
 ├─ skills/neo-powerbi/      Ground rules for building reports: read first, back up before edits, naming, verify numbers, report back
-├─ themes/                  4 Power BI themes: oat-latte / forest-gold / mist-blue / navy-blue
+├─ themes/                  5 Power BI themes: oat-latte / forest-gold / mist-blue / navy-blue / navy-gold
 ├─ visuals/                 Custom visual source: calendar heatmap, dumbbell, waffle, rose chart, bullet chart, image cards, Pareto chart, bump chart, milestone timeline
 ├─ downloads/               9 packaged visuals, ready to import
 └─ sample-data/             A fictional coffee-shop sales dataset (2024–2025) plus store targets and product images, for demos only
@@ -49,7 +49,9 @@ The visuals follow the report theme's colors, support native tooltips and cross-
 ## Importing a theme
 
 Power BI Desktop → Design → Import theme, and pick a `.json` from `themes/` (older versions: View → Themes → Browse for themes).
-Each theme also sets the canvas background, the wallpaper and the visual background (oat-latte `#EFEBE5`, forest-gold `#0E1916`, mist-blue `#EAEEF3`, navy-blue `#0E1626`). A page or visual whose background was already set by hand keeps that setting; select it and use Reset to default to pick up the theme.
+Each theme also sets the canvas background, the wallpaper and the visual background (oat-latte `#EFEBE5`, forest-gold `#0E1916`, mist-blue `#EAEEF3`, navy-blue `#0E1626`, navy-gold `#1C2644`). A page or visual whose background was already set by hand keeps that setting; select it and use Reset to default to pick up the theme.
+
+navy-gold is adapted from the Signal template in Zara Zhang's [beautiful-html-templates](https://github.com/zarazhangrui/beautiful-html-templates) (MIT, see `themes/navy-gold.LICENSE.txt`). A 4-page sample report that uses it is in [powerbi-projects](https://github.com/NeoSunxz/powerbi-projects/tree/main/signal-coffee).
 
 ## Updating
 
