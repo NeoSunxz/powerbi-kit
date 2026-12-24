@@ -12,7 +12,7 @@
 powerbi-kit/
 ├─ docs/setup.md            在 Windows 上配好 Power BI MCP（Claude Code / WorkBuddy / DeepSeek harness）
 ├─ skills/neo-powerbi/      做报表的规矩：先只读、改前备份、命名格式、改完核数、汇报格式
-├─ themes/                  5 套 Power BI 主题：oat-latte 燕麦拿铁 / forest-gold 墨绿鎏金 / mist-blue 雾霾蓝 / navy-blue 深夜蓝 / navy-gold 深蓝鎏金
+├─ themes/                  9 套 Power BI 主题：oat-latte 燕麦拿铁 / forest-gold 墨绿鎏金 / mist-blue 雾霾蓝 / navy-blue 深夜蓝 / navy-gold 深蓝鎏金 / forest-pink 墨绿藕粉 / cream-cobalt 米白钴蓝 / burgundy-pink 酒红樱粉 / midnight-pink 午夜玫粉
 ├─ visuals/                 自定义组件源码：日历热力图、哑铃图、华夫饼图、南丁格尔玫瑰图、子弹图、图片卡片墙、帕累托图、排名变化图、里程碑时间轴
 ├─ downloads/               9 个打包好的组件，下载就能导入
 └─ sample-data/             虚构的咖啡店销售数据（2024–2025）、门店目标和产品图片，演示专用
@@ -47,9 +47,9 @@ powerbi-kit/
 ## 主题怎么导入
 
 Power BI Desktop → 设计 → 导入主题，选 `themes/` 里的 .json（老版本：视图 → 主题 → 浏览主题）。
-主题里已经带了画布背景、壁纸和视觉对象背景（燕麦拿铁 `#EFEBE5`，墨绿鎏金 `#0E1916`，雾霾蓝 `#EAEEF3`，深夜蓝 `#0E1626`，深蓝鎏金 `#1C2644`）。如果某一页或某个图的背景以前手动改过，会保留手动的设置，选中它点「重置为默认值」就会换成主题的颜色。
+主题里已经带了画布背景、壁纸和视觉对象背景（燕麦拿铁 `#EFEBE5`，墨绿鎏金 `#0E1916`，雾霾蓝 `#EAEEF3`，深夜蓝 `#0E1626`，深蓝鎏金 `#1C2644`，墨绿藕粉 `#EFE7D4`，米白钴蓝 `#F0EBDE`，酒红樱粉 `#F6D2DB`，午夜玫粉 `#0B0A0D`）。如果某一页或某个图的背景以前手动改过，会保留手动的设置，选中它点「重置为默认值」就会换成主题的颜色。
 
-深蓝鎏金改自 Zara Zhang 的 [beautiful-html-templates](https://github.com/zarazhangrui/beautiful-html-templates) 里的 Signal 模板（MIT，许可见 `themes/navy-gold.LICENSE.txt`）。用它做的 4 页示例看板在 [powerbi-projects](https://github.com/NeoSunxz/powerbi-projects/tree/main/signal-coffee)。
+深蓝鎏金改自 Zara Zhang 的 [beautiful-html-templates](https://github.com/zarazhangrui/beautiful-html-templates) 里的 Signal 模板（MIT，许可见 `themes/navy-gold.LICENSE.txt`）；墨绿藕粉、米白钴蓝、酒红樱粉、午夜玫粉改自同一个库的 Editorial Forest、Cobalt Grid、Editorial Tri-Tone、Pink Script（许可在各自的 `LICENSE.txt`）。用深蓝鎏金做的 4 页示例看板在 [powerbi-projects](https://github.com/NeoSunxz/powerbi-projects/tree/main/signal-coffee)。
 
 ## 更新
 
